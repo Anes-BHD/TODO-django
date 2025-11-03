@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .todo-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .todo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .todo-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-inputs {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .todo-input {
+            flex: 2;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .time-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            color: #555;
+        }
+
+        .todo-input:focus,
+        .time-input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .add-btn {
+            padding: 0.8rem 1.5rem;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #0056b3;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            transition: transform 0.2s;
+        }
+
+        .todo-item:hover {
+            transform: translateX(5px);
+        }
+
+        .todo-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .task-time {
+            font-size: 0.85rem;
+            color: #666;
+            background: #f0f0f0;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .todo-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            border: none;
+            background: none;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .edit-btn:hover {
+            color: #007bff;
+        }
+
+        .delete-btn:hover {
+            color: #dc3545;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="todo-container">
+        <div class="todo-header">
+            <h1>Hello {{user}}</h1>
+            <a href="{% url 'signout' %}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <form method="post" class="todo-form">
+            {% csrf_token %}
+            <div class="form-inputs">
+                <input type="text" name="title" required class="todo-input"
+                    placeholder="What is the task today?">
+                <input type="datetime-local" name="task_time" required class="time-input">
+            </div>
+            <button type="submit" class="add-btn">
+                <i class="fas fa-plus"></i> Add Task
+            </button>
+        </form>
+
+        <div class="todo-list">
+            {% for todo in res %}
+            <div class="todo-item">
+                <div class="todo-content">
+                    <p class="{% if todo.status %}completed{% endif %}">
+                        {{todo.title}}
+                    </p>
+                    {% if todo.task_time %}
+                    <span class="task-time">
+                        <i class="fas fa-clock"></i> 
+                        {{todo.task_time|date:"F j, Y, g:i a"}}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="todo-actions">
+                    <a href="/edit_todo/{{todo.srno}}" class="action-btn edit-btn">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a href="/delete_todo/{{todo.srno}}" class="action-btn delete-btn">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>

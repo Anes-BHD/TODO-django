@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Todo - Todo App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .edit-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .edit-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .edit-header h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .todo-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .todo-input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .update-btn {
+            flex: 1;
+            padding: 0.8rem;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .update-btn:hover {
+            background: #0056b3;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 0.8rem;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="edit-container">
+        <div class="edit-header">
+            <h1>Edit Task</h1>
+            <p>Update your todo item</p>
+        </div>
+
+        <form method="post" class="edit-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">Task Description</label>
+                <input 
+                    type="text" 
+                    id="title"
+                    name="title" 
+                    class="todo-input" 
+                    value="{{obj.title}}"
+                    required 
+                    placeholder="Enter task description"
+                >
+            </div>
+            <div class="form-group">
+                <label for="task_time">Task Time</label>
+                <input 
+                    type="datetime-local" 
+                    id="task_time"
+                    name="task_time" 
+                    class="todo-input" 
+                    value="{{obj.task_time|date:'Y-m-d'}}T{{obj.task_time|time:'H:i'}}"
+                >
+            </div>
+            <input type="hidden" name="srno" value="{{obj.srno}}">
+            
+            <div class="btn-container">
+                <button type="submit" class="update-btn">
+                    <i class="fas fa-check"></i> Update Task
+                </button>
+                <a href="/todopage" class="cancel-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
